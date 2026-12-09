@@ -1,3 +1,7 @@
+<p align="right">
+  <strong>简体中文</strong> | <a href="./README_EN.md">English</a>
+</p>
+
 # Novel Studio —— Antigravity 多 Agent 长篇小说创作工坊
 
 一个基于 **Antigravity Swarm** 的开源长篇小说多 Agent 协同创作插件框架。
