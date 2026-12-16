@@ -24,7 +24,7 @@ description: >-
 1. **角色模型配置**：展示当前可选模型（或让作者直接说出偏好），确认 `writer`、`archivist` 以及是否启用 `reviewer` 和各自选用的模型。
 2. **题材与基调**：不锁死题材，由作者决定（玄幻/科幻/悬疑/轻小说/都市/历史/现实等）及整体基调。
 3. **核心卖点、明线与暗线**：主角是谁？核心设定/冲突/明线与幕后暗线分别是什么？
-4. **叙事规格与个人文风**：确认叙事视角、单章大致字数；告知作者项目内会生成空白的 `codex/style_guide.md`（个人文风规范）和 `codex/review_criteria.md`（个人审查标准），作者可直接提供自己的规范内容写入，或在建档后自行补充编辑。
+4. **叙事规格与个人文风**：确认叙事视角、单章大致字数；告知作者项目内会生成空白的 `codex/style_guide.md`（个人文风规范）和 `codex/review_criteria.md`（个人审查标准），作者可直接提供自己的规范内容写入，或在建档后自行补充编辑（若 `review_criteria.md` 仅留默认模板占位符，系统会自动判定为空白并在单章流程中跳过独立审查官）。
 5. **开局与第一卷构想**：开篇前几章的钩子与第一卷核心走向。
 
 ### 第二步：确认立项方案与存放路径
@@ -40,18 +40,19 @@ description: >-
 - `chapters/`（目录）
 - `codex/style_guide.md`（填入作者提供的个人文风规范，若作者暂未提供则保留干净模板供其自填）
 - `codex/review_criteria.md`（填入作者提供的个人审查标准，若作者暂未提供则保留干净模板供其自填）
-- `codex/worldbook.md`（酒馆式世界书：`[常驻核心]` + `关键词触发索引表` + 分类词条）
-- `codex/chapter_summaries.md`（每章摘要与暗线总录）
-- `codex/characters.md`
-- `codex/timeline.md`
-- `codex/foreshadowing.md`（长期暗线 `Sxxx` + 具体伏笔 `Fxxx`）
+- 五份档案：
+  - `codex/worldbook.md`（酒馆式世界书：`[常驻核心]` + 含稳定词条 ID 与项目相对路径的 `关键词触发索引表` + 分类词条）
+  - `codex/chapter_summaries.md`（每章摘要与暗线总录）
+  - `codex/characters.md`
+  - `codex/timeline.md`
+  - `codex/foreshadowing.md`（长期暗线 `Sxxx` + 具体伏笔 `Fxxx`）
 
 ### 第四步：召唤客观档案员做初始建档与世界书词条化
-检查 `swarm(action="status")`。若当前会话尚未启动 `archivist`，按 `NOVEL_STATUS.md` 中作者指定的模型（未指定则省略 `model` 继承主模型）使用 `swarm(action="add", name="archivist", workspace="inherit", ...)` 拉起客观档案员：
-- 明确告知其身份为**绝对中立客观的档案员**，只负责维护 `codex/` 文件、不干涉剧情创意；
+先调用 `swarm(action="status")` 核对已有 worker（**F04 复用核对**）：若已存在 `archivist`，检查其项目、角色与当前模型是否与 `NOVEL_STATUS.md` 一致；模型已变更时按宿主支持的方式切换（`swarm(action="model", ...)`）或保留未交付成果后重建，严禁静默沿用旧模型（若宿主无法核验须明确告知作者）。若尚未启动 `archivist`，按 `NOVEL_STATUS.md` 中作者指定的模型（未指定则省略 `model` 继承主模型）使用 `swarm(action="add", name="archivist", workspace="inherit", ...)` 拉起客观档案员：
+- 明确告知其身份为**绝对中立客观的档案员**，只负责维护五份档案、不干涉剧情创意；
 - 请其通读新建的 `outline/master_outline.md` 与 `codex/*.md`，完成三件事：
   1. 检查初始设定是否存在逻辑自相矛盾、时间线冲突或人物信息缺失；
-  2. 将总纲中出现的所有世界观规则、势力、地点、重要物品提炼为标准**酒馆式词条**写入 `codex/worldbook.md`（配好触发关键词，并将正文尚未出场的设定准确标注为 `[仅大纲·未公开]`）；
+  2. 将总纲中出现的所有世界观规则、势力、地点、重要物品提炼为标准**酒馆式词条**写入 `codex/worldbook.md`（配好稳定词条 ID、项目相对路径与触发关键词，并将正文尚未出场的设定准确标注为 `[仅大纲·未公开]`）；
   3. 将总纲已规划的暗线（`Sxxx`）与伏笔（`Fxxx`）规范录入 `codex/foreshadowing.md`。
 - 完成后向 coordinator 汇报，并由你（主编）做最终复核确认。
 
