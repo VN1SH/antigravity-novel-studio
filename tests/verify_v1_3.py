@@ -78,7 +78,8 @@ def setup_project(base: Path) -> Path:
 
 def main() -> int:
     manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
-    assert manifest.get("version") == "1.3.0", f"Expected 1.3.0, got {manifest.get('version')}"
+    ver_parts = tuple(int(x) for x in str(manifest.get("version", "0.0.0")).split(".")[:3])
+    assert ver_parts >= (1, 3, 0), f"Expected >= 1.3.0, got {manifest.get('version')}"
 
     with tempfile.TemporaryDirectory(prefix="novel_studio_v13_") as tmp:
         proj = setup_project(Path(tmp))

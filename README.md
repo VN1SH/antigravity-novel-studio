@@ -111,7 +111,8 @@ git clone https://github.com/VN1SH/antigravity-novel-studio.git ~/.gemini/config
     ├── chapter_summaries.md       # 【档案员维护】每章摘要与暗线总录（含卷级折叠总览）
     ├── characters.md              # 【档案员维护】人物动态档案与信息差
     ├── timeline.md                # 【档案员维护】时间线与大事记
-    └── foreshadowing.md           # 【档案员维护】长期暗线（Sxxx）与具体伏笔（Fxxx）台账
+    ├── foreshadowing.md           # 【档案员维护】长期暗线（Sxxx）与具体伏笔（Fxxx）台账
+    └── knowledge_matrix.md        # 【档案员维护】人物认知矩阵与变更日志（客观真相 / 读者 / 各角色分离）
 ```
 
 ---
@@ -125,6 +126,7 @@ git clone https://github.com/VN1SH/antigravity-novel-studio.git ~/.gemini/config
   - `check_archive.py`：`state/chXXX.json` 原子更新、外部改稿失效检测与五项归档幂等核查
   - `manage_snapshot.py`：`history/chXXX/` 快照保存、对比与安全回退（回退前自动备份）
   - `track_foreshadowing.py`：分配 `F/S` 编号与活跃伏笔催收（排除已回收/已废弃）
+  - `track_knowledge_impact.py`：按任意章节/场景时间点还原人物认知矩阵，并自动追踪旧章改写对下游章节与档案的影响范围
   - `count_words.py`：中英混排确定性字数统计（附计算口径）
 
 ## License

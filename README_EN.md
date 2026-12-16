@@ -111,7 +111,8 @@ Antigravity automatically discovers and loads the plugin. You can inspect or tog
     ├── chapter_summaries.md       # [Archivist] Per-chapter summaries & volume rollups
     ├── characters.md              # [Archivist] Dynamic character states & info gaps
     ├── timeline.md                # [Archivist] Chronological event log
-    └── foreshadowing.md           # [Archivist] Hidden subplots (Sxxx) & foreshadowing (Fxxx)
+    ├── foreshadowing.md           # [Archivist] Hidden subplots (Sxxx) & foreshadowing (Fxxx)
+    └── knowledge_matrix.md        # [Archivist] Character knowledge matrix & append-only cognition log
 ```
 
 ---
@@ -125,6 +126,7 @@ Antigravity automatically discovers and loads the plugin. You can inspect or tog
   - `check_archive.py`: Atomic `state/chXXX.json` state manager, external-edit invalidation, and idempotent 5-archive verifier
   - `manage_snapshot.py`: `history/chXXX/` snapshot save, diff, and safe restore (auto-backs up live draft before rollback)
   - `track_foreshadowing.py`: `Fxxx`/`Sxxx` ID allocator and open-thread reminders (excludes closed/abandoned threads)
+  - `track_knowledge_impact.py`: Point-in-time character knowledge replay (`snapshot`) and automated downstream rewrite impact analysis (`impact`)
   - `count_words.py`: Deterministic CJK/English mixed word counter with explicit methodology
 
 ## License

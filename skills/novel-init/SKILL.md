@@ -46,6 +46,7 @@ description: >-
   - `codex/characters.md`
   - `codex/timeline.md`
   - `codex/foreshadowing.md`（长期暗线 `Sxxx` + 具体伏笔 `Fxxx`）
+- 认知矩阵（可选但推荐长篇启用）：`codex/knowledge_matrix.md`（将客观真相、读者进度与各角色认知分开记录并保留变更日志）
 
 ### 第四步：召唤客观档案员做初始建档与世界书词条化
 先调用 `swarm(action="status")` 核对已有 worker（**F04 复用核对**）：若已存在 `archivist`，检查其项目、角色与当前模型是否与 `NOVEL_STATUS.md` 一致；模型已变更时按宿主支持的方式切换（`swarm(action="model", ...)`）或保留未交付成果后重建，严禁静默沿用旧模型（若宿主无法核验须明确告知作者）。若尚未启动 `archivist`，按 `NOVEL_STATUS.md` 中作者指定的模型（未指定则省略 `model` 继承主模型）使用 `swarm(action="add", name="archivist", workspace="inherit", ...)` 拉起客观档案员：

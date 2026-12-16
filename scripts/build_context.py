@@ -465,6 +465,31 @@ def build_context(
                     )
                 )
 
+        km_text = read_text(project / "codex/knowledge_matrix.md")
+        if km_text:
+            # Redact objective truth for writer if fact is marked unrevealed/outline-only
+            if role == "writer":
+                safe_km_lines = []
+                for ln in km_text.splitlines():
+                    if "大纲真相" in ln or "仅大纲" in ln:
+                        continue
+                    safe_km_lines.append(ln)
+                km_payload = "\n".join(safe_km_lines).strip()
+            else:
+                km_payload = km_text
+            if km_payload:
+                candidates.append(
+                    ContextItem(
+                        tier="L2",
+                        source="codex/knowledge_matrix.md",
+                        chapter=None,
+                        reason="L2 人物认知矩阵与信息差边界"
+                        + ("（已过滤未公开大纲真相）" if role == "writer" else ""),
+                        content=km_payload,
+                        priority=33,
+                    )
+                )
+
     # --- L3: Triggered Worldbook entries (alias expansion) + historical chapter exact quotes + volume rollups ---
     triggered_entries: list[tuple[WorldbookEntry, list[str]]] = []
     expanded_terms: set[str] = {q for q in extra_queries if len(q) >= 2}
