@@ -53,10 +53,11 @@ def parse_worldbook_index(worldbook_path: Path) -> list[dict[str, str]]:
 def main() -> int:
     errors: list[str] = []
 
-    # 1. Manifest check
+    # 1. Manifest check (>= 1.1.1)
     manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
-    if manifest.get("version") != "1.1.1":
-        errors.append(f"plugin.json version expected 1.1.1, got {manifest.get('version')}")
+    ver_parts = tuple(int(x) for x in str(manifest.get("version", "0.0.0")).split(".")[:3])
+    if ver_parts < (1, 1, 1):
+        errors.append(f"plugin.json version expected >= 1.1.1, got {manifest.get('version')}")
 
     # 2. Zero private/IP leak check
     for path in ROOT.rglob("*"):

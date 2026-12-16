@@ -13,6 +13,8 @@ description: >-
 
 # 全书审计：逻辑查吃书、存量补建五份档案、旧章改写影响标记与自定义审校
 
+> **全量扫描边界**：日常单章创作（`novel-chapter`）采用 L0–L3 索引按需检索与输入预算控制；**全书通读扫描仅在本技能（显式全书审计或存量首次补建）时执行**，避免把全量阅读成本转嫁给日常章前/章后流程。
+
 本流程由**执行主编（Coordinator）**统筹把关，按作者需要调度：
 - **客观档案员（`archivist`，模型读取 `NOVEL_STATUS.md` 或由用户指定）**：负责事实核验、查吃书、伏笔与暗线盘点、补建/整理五份档案（`chapter_summaries.md`、`timeline.md`、`foreshadowing.md`、`worldbook.md` 及拆分词条、`characters.md`）与旧章改写影响范围排查；
 - **自定义审查官（`reviewer`，可选，全程只读，模型由用户指定）**：严格按照用户自行编写的 `codex/review_criteria.md` 与 `codex/style_guide.md` 扫描目标章节；
