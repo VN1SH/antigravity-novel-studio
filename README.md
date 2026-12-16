@@ -130,6 +130,7 @@ git clone https://github.com/VN1SH/antigravity-novel-studio.git ~/.gemini/config
   - `track_knowledge_impact.py`：按任意章节/场景时间点还原人物认知矩阵，并自动追踪旧章改写对下游章节与档案的影响范围
   - `check_style_protection.py`：按场景挑选样段、`[逐字保留]` 原句核查与未确认候选偏好防泄漏检查
   - `build_reader_packet.py`：生成无剧透隔离盲读正文副本（严格排除大纲/世界书/台账/后续章）并检查情绪节奏重复
+  - `workbench.py`：**v2.0 只读可视化工作台**（支持离线导出单文件 HTML 或本地只读 HTTP 预览），直接复用现有 Markdown/JSON 数据呈现「章节工作流 / 人物与认知图 / 双时间线（支持倒叙插叙）/ 伏笔看板」，每项均可一键定位原文与证据；支持 `--mode author` 与数据层彻底隔离的 `--mode reader --through-chapter N` 无剧透视图
   - `count_words.py`：中英混排确定性字数统计（附计算口径）
 
 ## License

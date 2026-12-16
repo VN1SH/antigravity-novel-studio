@@ -130,6 +130,7 @@ Antigravity automatically discovers and loads the plugin. You can inspect or tog
   - `track_knowledge_impact.py`: Point-in-time character knowledge replay (`snapshot`) and automated downstream rewrite impact analysis (`impact`)
   - `check_style_protection.py`: Scene-matched sample selector, `[逐字保留]` verbatim author-line guard, and unconfirmed candidate-rule leak checker
   - `build_reader_packet.py`: Spoiler-free blind-reader packet exporter (strictly excludes outlines/codex/future chapters) & pacing ledger analyzer
+  - `workbench.py`: **v2.0 Read-Only Visual Workbench** (export standalone HTML or run local read-only HTTP server) displaying Chapter Workflow, Character & Knowledge Graph (with chapter slider), Dual Timeline (narrative vs. story order with flashback flags), and Foreshadowing Board with direct source/evidence lookup; physically strips spoilers in `--mode reader --through-chapter N`
   - `count_words.py`: Deterministic CJK/English mixed word counter with explicit methodology
 
 ## License

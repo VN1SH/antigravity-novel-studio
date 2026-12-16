@@ -1,7 +1,7 @@
 {
   "name": "novel-studio",
   "displayName": "Novel Studio（多 Agent 长篇小说创作工坊）",
-  "version": "1.6.0",
+  "version": "2.0.0",
   "author": "VN1SH",
   "repository": "https://github.com/VN1SH/antigravity-novel-studio",
   "description": "面向 Antigravity 的多 Agent 长篇小说协同创作框架：支持自由配置各角色模型，内置主编七阶段六道闸门把关制、L0–L3 分层记忆与输入预算控制（含 scripts/build_context.py 按需别名召回）、酒馆式世界书（Lorebook）、每章摘要与伏笔暗线台账；文风规范与审查标准完全留白由用户自定义。",
