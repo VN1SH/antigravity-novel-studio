@@ -119,7 +119,7 @@ Antigravity automatically discovers and loads the plugin. You can inspect or tog
 
 ## Included Skills & Stdlib Scripts
 
-- **Skills**: `novel-init`, `novel-chapter`, `novel-audit`
+- **Skills**: `novel-init`, `novel-chapter`, `novel-audit`, `novel-style` (sample prose analysis, scene-tagged style samples, 3-tier author-line protection, and confirmed candidate preferences)
 - **Python Stdlib Tools (`scripts/`, zero third-party dependencies; manual Markdown workflow remains supported)**:
   - `build_context.py`: L0–L3 context builder with alias recall, spoiler redaction, and budget tracking
   - `validate_project.py`: Project structure, numbering, worldbook UTF-8 byte size, and index integrity validator
@@ -127,6 +127,7 @@ Antigravity automatically discovers and loads the plugin. You can inspect or tog
   - `manage_snapshot.py`: `history/chXXX/` snapshot save, diff, and safe restore (auto-backs up live draft before rollback)
   - `track_foreshadowing.py`: `Fxxx`/`Sxxx` ID allocator and open-thread reminders (excludes closed/abandoned threads)
   - `track_knowledge_impact.py`: Point-in-time character knowledge replay (`snapshot`) and automated downstream rewrite impact analysis (`impact`)
+  - `check_style_protection.py`: Scene-matched sample selector, `[逐字保留]` verbatim author-line guard, and unconfirmed candidate-rule leak checker
   - `count_words.py`: Deterministic CJK/English mixed word counter with explicit methodology
 
 ## License

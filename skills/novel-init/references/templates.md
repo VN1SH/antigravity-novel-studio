@@ -292,3 +292,25 @@
 ```
 
 - `history/chXXX/` 建议保存：`draft-v1.md`、`draft-v2.md`、`review.md`、`decisions.md`、`final-vN.md` 及回退前自动留存的 `pre-restore-*.md`。
+
+---
+
+## 12. `codex/style_samples/index.md` 与 `codex/style_candidates.md`（按场景样段库与候选偏好）
+
+> 配合 `novel-style` 技能与 `scripts/check_style_protection.py` 使用。
+
+```markdown
+# 按场景样段索引（codex/style_samples/index.md）
+
+| 样本 ID | 适用场景标签 | 文件路径（项目相对路径） | 来源版本 | 一句话质感说明 |
+| :--- | :--- | :--- | :--- | :--- |
+| SS01 | 日常, 幽默 | `codex/style_samples/daily_01.md` | ch003-final-v2 | 对白轻快短促，带口语停顿 |
+```
+
+```markdown
+# 候选文风偏好（codex/style_candidates.md，未确认前严禁写入正式 style_guide.md）
+
+| 候选 ID | 候选规则描述 | 适用场景与触发实例 | 状态（`[待确认]` / `[已采纳]` / `[已拒绝]` / `[已撤销]`） |
+| :--- | :--- | :--- | :--- |
+| SC01 | （示例：紧张场景优先用动作或留白替代长段心理独白） | 压抑/对峙场景，作者 3 次类似修改 | `[待确认]` |
+```

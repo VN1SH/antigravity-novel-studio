@@ -119,7 +119,7 @@ git clone https://github.com/VN1SH/antigravity-novel-studio.git ~/.gemini/config
 
 ## 内置 Skills 与标准库脚本
 
-- **Skills**：`novel-init`（开书立项与预算配置）、`novel-chapter`（七阶段六道闸门协同创作）、`novel-audit`（全书查吃书、存量补建五份档案与旧章改写影响标记）
+- **Skills**：`novel-init`（开书立项与预算配置）、`novel-chapter`（七阶段六道闸门协同创作）、`novel-audit`（全书查吃书、存量补建五份档案与旧章改写影响标记）、`novel-style`（样稿分析、按场景样段库、作者原句三级保护与候选偏好确认）
 - **Python 标准库工具（`scripts/`，零第三方依赖，保留纯 Markdown 手工路径）**：
   - `build_context.py`：L0–L3 分层选材、别名召回、防剧透过滤与预算统计
   - `validate_project.py`：目录、章节编号、世界书 UTF-8 大小与索引引用校验
@@ -127,6 +127,7 @@ git clone https://github.com/VN1SH/antigravity-novel-studio.git ~/.gemini/config
   - `manage_snapshot.py`：`history/chXXX/` 快照保存、对比与安全回退（回退前自动备份）
   - `track_foreshadowing.py`：分配 `F/S` 编号与活跃伏笔催收（排除已回收/已废弃）
   - `track_knowledge_impact.py`：按任意章节/场景时间点还原人物认知矩阵，并自动追踪旧章改写对下游章节与档案的影响范围
+  - `check_style_protection.py`：按场景挑选样段、`[逐字保留]` 原句核查与未确认候选偏好防泄漏检查
   - `count_words.py`：中英混排确定性字数统计（附计算口径）
 
 ## License
