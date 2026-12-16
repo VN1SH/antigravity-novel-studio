@@ -112,7 +112,8 @@ git clone https://github.com/VN1SH/antigravity-novel-studio.git ~/.gemini/config
     ├── characters.md              # 【档案员维护】人物动态档案与信息差
     ├── timeline.md                # 【档案员维护】时间线与大事记
     ├── foreshadowing.md           # 【档案员维护】长期暗线（Sxxx）与具体伏笔（Fxxx）台账
-    └── knowledge_matrix.md        # 【档案员维护】人物认知矩阵与变更日志（客观真相 / 读者 / 各角色分离）
+    ├── knowledge_matrix.md        # 【档案员维护】人物认知矩阵与变更日志（客观真相 / 读者 / 各角色分离）
+    └── reader_experience.md       # 【主编维护】节奏、情绪与读者期待兑现台账（可选盲读配合）
 ```
 
 ---
@@ -128,6 +129,7 @@ git clone https://github.com/VN1SH/antigravity-novel-studio.git ~/.gemini/config
   - `track_foreshadowing.py`：分配 `F/S` 编号与活跃伏笔催收（排除已回收/已废弃）
   - `track_knowledge_impact.py`：按任意章节/场景时间点还原人物认知矩阵，并自动追踪旧章改写对下游章节与档案的影响范围
   - `check_style_protection.py`：按场景挑选样段、`[逐字保留]` 原句核查与未确认候选偏好防泄漏检查
+  - `build_reader_packet.py`：生成无剧透隔离盲读正文副本（严格排除大纲/世界书/台账/后续章）并检查情绪节奏重复
   - `count_words.py`：中英混排确定性字数统计（附计算口径）
 
 ## License

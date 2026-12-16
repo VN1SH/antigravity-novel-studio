@@ -112,7 +112,8 @@ Antigravity automatically discovers and loads the plugin. You can inspect or tog
     ├── characters.md              # [Archivist] Dynamic character states & info gaps
     ├── timeline.md                # [Archivist] Chronological event log
     ├── foreshadowing.md           # [Archivist] Hidden subplots (Sxxx) & foreshadowing (Fxxx)
-    └── knowledge_matrix.md        # [Archivist] Character knowledge matrix & append-only cognition log
+    ├── knowledge_matrix.md        # [Archivist] Character knowledge matrix & append-only cognition log
+    └── reader_experience.md       # [Editor] Pacing, emotion & reader expectation ledger
 ```
 
 ---
@@ -128,6 +129,7 @@ Antigravity automatically discovers and loads the plugin. You can inspect or tog
   - `track_foreshadowing.py`: `Fxxx`/`Sxxx` ID allocator and open-thread reminders (excludes closed/abandoned threads)
   - `track_knowledge_impact.py`: Point-in-time character knowledge replay (`snapshot`) and automated downstream rewrite impact analysis (`impact`)
   - `check_style_protection.py`: Scene-matched sample selector, `[逐字保留]` verbatim author-line guard, and unconfirmed candidate-rule leak checker
+  - `build_reader_packet.py`: Spoiler-free blind-reader packet exporter (strictly excludes outlines/codex/future chapters) & pacing ledger analyzer
   - `count_words.py`: Deterministic CJK/English mixed word counter with explicit methodology
 
 ## License
