@@ -26,8 +26,9 @@
 3. **L0–L3 分层记忆、两阶段检索与输入预算控制（面向 500+ 章超长篇）**
    - 将上下文划分为 **L0 核心铁律 / L1 近期全文（默认 3–5 章，可在 `NOVEL_STATUS.md` 按角色自定义）/ L2 当前剧情与未收伏笔 / L3 历史卷总览、拆分词条与原句召回**；每卷完结后旧章摘要退出每章必读，仅通过索引按需召回。
    - 细纲前（`pre-outline`）与细纲确认后（`post-outline`）执行**两次按需检索**，内置 Python 标准库脚本 `scripts/build_context.py` 支持别名扩展召回、自动去重、写手视角防剧透过滤与严格字符/UTF-8 字节预算统计。
-4. **强制人工确认门禁 + 双模式执笔（支持口述/粗稿保真扩写）**
+4. **强制人工确认门禁 + 断点恢复与版本快照（`state/` + `history/`）**
    - 每章细纲出炉后强制暂停，等你确认后才通知写手开写，并支持你顺手植入 1–2 句私货台词/细节或直接丢入一段口述粗稿，由写手保真扩写、绝不磨平棱角；
+   - 每章由 `state/chXXX.json`（原子写入 + SHA-256 摘要校验）维护权威进度，中断后可从正确步骤继续且归档幂等不重复；`history/chXXX/` 保留各版草稿、审校与定稿快照，回退前自动备份当前版本；
    - 主编在裁决与终审环节内置**「反磨平原则（Anti-Smoothing）」**与**「通用废话排查（Fluff Test）」**，防止精修越改越平庸冰冷。
 
 ---
@@ -99,6 +100,10 @@ git clone https://github.com/VN1SH/antigravity-novel-studio.git ~/.gemini/config
 │       └── ch001.md
 ├── chapters/                      # 正文章节
 │   └── ch001.md
+├── state/                         # 单章权威状态（原子写入，支持断点恢复与外部改稿检测）
+│   └── ch001.json
+├── history/                       # 版本快照（draft-v1/v2、review、decisions、final 与回退前备份）
+│   └── ch001/
 └── codex/                         # 设定与记忆库
     ├── style_guide.md             # 【用户自定义】个人文风规范与写作偏好
     ├── review_criteria.md         # 【用户自定义】审查官质检标准（留空则跳过或按需启用）
@@ -111,11 +116,16 @@ git clone https://github.com/VN1SH/antigravity-novel-studio.git ~/.gemini/config
 
 ---
 
-## 内置 Skills
+## 内置 Skills 与标准库脚本
 
-- `novel-init`：开书立项、角色模型配置、大纲头脑风暴与目录/世界书初始化
-- `novel-chapter`：单章多角色协同创作闭环（含主编六道闸门、滑动窗口与细纲确认门禁）
-- `novel-audit`：全书逻辑查吃书、伏笔暗线盘点、存量小说一键补建每章总结与酒馆世界书、按用户标准执行专项审校
+- **Skills**：`novel-init`（开书立项与预算配置）、`novel-chapter`（七阶段六道闸门协同创作）、`novel-audit`（全书查吃书、存量补建五份档案与旧章改写影响标记）
+- **Python 标准库工具（`scripts/`，零第三方依赖，保留纯 Markdown 手工路径）**：
+  - `build_context.py`：L0–L3 分层选材、别名召回、防剧透过滤与预算统计
+  - `validate_project.py`：目录、章节编号、世界书 UTF-8 大小与索引引用校验
+  - `check_archive.py`：`state/chXXX.json` 原子更新、外部改稿失效检测与五项归档幂等核查
+  - `manage_snapshot.py`：`history/chXXX/` 快照保存、对比与安全回退（回退前自动备份）
+  - `track_foreshadowing.py`：分配 `F/S` 编号与活跃伏笔催收（排除已回收/已废弃）
+  - `count_words.py`：中英混排确定性字数统计（附计算口径）
 
 ## License
 

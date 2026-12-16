@@ -240,3 +240,30 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | F001 | （示例伏笔） | 第 1 章 | 第一卷末 | `[未填]` | - |
 ```
+
+---
+
+## 10. `state/chXXX.json` 与 `history/chXXX/`（断点状态与版本快照）
+
+> 由 `scripts/check_archive.py` 与 `scripts/manage_snapshot.py` 原子维护（也支持纯 Markdown 手工流程）。
+
+```json
+{
+  "schema_version": 1,
+  "chapter": 35,
+  "stage": "archiving",
+  "outline_revision": 2,
+  "outline_sha256": "<sha256>",
+  "author_confirmed_revision": 2,
+  "draft_revision": 3,
+  "draft_sha256": "<sha256>",
+  "approved_revision": 3,
+  "approved_sha256": "<sha256>",
+  "review_status": "completed",
+  "archive_done": ["chapter_summaries", "timeline", "foreshadowing"],
+  "archive_pending": ["worldbook", "characters"],
+  "archive_records": {}
+}
+```
+
+- `history/chXXX/` 建议保存：`draft-v1.md`、`draft-v2.md`、`review.md`、`decisions.md`、`final-vN.md` 及回退前自动留存的 `pre-restore-*.md`。

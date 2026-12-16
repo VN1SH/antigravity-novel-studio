@@ -66,6 +66,14 @@ description: >-
 
 > **五份档案定义**：`codex/chapter_summaries.md`、`codex/timeline.md`、`codex/foreshadowing.md`、`codex/worldbook.md`（含拆分后的 `codex/worldbook/*.md`）与 `codex/characters.md`。若某份档案在本章确无变化，须显式记录**“已核对，无变化”**，严禁为了交差凭空补造事实。
 
+### 断点恢复、版本快照与程序化校验（保留纯 Markdown 手工路径）
+
+- **单章唯一权威状态（`state/chXXX.json`）**：每跨过一个阶段及每完成一项归档，使用 `scripts/check_archive.py` 原子写入（先写临时文件再替换）更新 `state/chXXX.json`，记录细纲/正文版本号与 SHA-256 摘要，使 `NOVEL_STATUS.md` 仅作全书概览，避免两份进度互相打架。
+  - **外部改动识别**：重入章节时先核对文件摘要——细纲被外部改过则**旧确认自动失效**；正文在签发后被改过则**旧签发与归档状态自动失效**，须重跑阶段 6；缺少明确确认记录时严禁推断作者已批准。
+  - **幂等归档**：按 `(chapter, draft_revision, draft_sha256, archive_type)` 识别重复归档；若归档完成三项后中断，恢复后只补剩余两项，重复运行不会造成条目翻倍。
+- **版本快照（`history/chXXX/`）**：使用 `scripts/manage_snapshot.py` 保存 `draft-v1.md`、`draft-v2.md`、`review.md`、`decisions.md` 与 `final-vN.md`。回退旧稿前**自动备份当前实时稿**（`pre-restore-*.md`），回退后自动使旧签发失效并要求重新核对下游五份档案。
+- **配套标准库工具**：`scripts/validate_project.py`（结构/索引/世界书字节检查）、`scripts/track_foreshadowing.py`（F/S 编号分配与活跃催收，自动排除 `[已回收]`/`[已废弃]`）、`scripts/count_words.py`（中英混排确定性字数统计，注明计算口径）。工具只负责结构与引用校验，文学质量与事实含义仍由主编复核。
+
 ---
 
 ## 七阶段详细执行规范

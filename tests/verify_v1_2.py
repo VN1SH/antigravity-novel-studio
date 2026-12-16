@@ -161,8 +161,9 @@ def main() -> int:
     reports: list[str] = []
 
     manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
-    if manifest.get("version") != "1.2.0":
-        errors.append(f"plugin.json version expected 1.2.0, got {manifest.get('version')}")
+    ver_parts = tuple(int(x) for x in str(manifest.get("version", "0.0.0")).split(".")[:3])
+    if ver_parts < (1, 2, 0):
+        errors.append(f"plugin.json version expected >= 1.2.0, got {manifest.get('version')}")
 
     with tempfile.TemporaryDirectory(prefix="novel_studio_v12_") as tmp:
         tmp_path = Path(tmp)

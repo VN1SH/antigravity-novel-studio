@@ -28,9 +28,10 @@ This plugin focuses purely on **multi-agent orchestration, long-context memory a
 3. **L0–L3 Tiered Memory, Two-Phase Retrieval & Input Budgets (500+ Chapter Scale)**
    - Organizes context into **L0 Core Rules / L1 Recent Full Chapters (default 3–5 chapters, configurable per role in `NOVEL_STATUS.md`) / L2 Current Arc & Open Foreshadowing / L3 Volume Rollups, Split Lorebook Entries & Exact Quote Recall**; completed volumes retire their per-chapter summaries from mandatory reads and stay archived for indexed L3 lookup.
    - Runs **two-phase retrieval** (`pre-outline` and `post-outline`) with the stdlib-only helper `scripts/build_context.py`, supporting alias-expanded quote recall, automatic L1/L2 deduplication, writer spoiler redaction, and strict character/UTF-8 byte budget tracking.
-4. **Hard-Stop Outline Confirmation & Anti-Smoothing Gates**
+4. **Hard-Stop Outline Confirmation, Crash Recovery & Snapshots (`state/` + `history/`)**
    - Every chapter outline pauses for explicit author confirmation before drafting begins (with an optional slot to drop in your own dialogue, details, or rough draft).
-   - Built-in **Fluff Test** (cuts generic paragraphs that could be copy-pasted into any other novel in the same genre) and **Anti-Smoothing Rule** (rewriting means reorganizing structure and cutting fluff—never polishing vivid, rough lines into flat, lifeless prose).
+   - Authoritative per-chapter state (`state/chXXX.json`, atomically written with SHA-256 checksums) enables safe crash recovery, detects external file edits (invalidating stale confirmations or sign-offs), and guarantees idempotent archiving; `history/chXXX/` preserves all drafts, reviews, decisions, and pre-restore backups.
+   - Built-in **Fluff Test** and **Anti-Smoothing Rule** prevent revisions from polishing vivid lines into flat prose.
 
 ---
 
@@ -99,6 +100,10 @@ Antigravity automatically discovers and loads the plugin. You can inspect or tog
 │       └── ch001.md
 ├── chapters/                      # Manuscript chapters
 │   └── ch001.md
+├── state/                         # Authoritative per-chapter state (atomic writes & crash resume)
+│   └── ch001.json
+├── history/                       # Version snapshots (drafts, review, decisions, finals & backups)
+│   └── ch001/
 └── codex/                         # Long-form knowledge base
     ├── style_guide.md             # [User-Owned] Personal writing style guide
     ├── review_criteria.md         # [User-Owned] Custom reviewer checklist (optional)
@@ -111,11 +116,16 @@ Antigravity automatically discovers and loads the plugin. You can inspect or tog
 
 ---
 
-## Included Skills
+## Included Skills & Stdlib Scripts
 
-- **`novel-init`**: Project initialization, per-role model selection, concept/outline brainstorming, and Lorebook/Codex scaffolding.
-- **`novel-chapter`**: Full chapter production loop with Editor-in-Chief 6-gate control, sliding-window context, dual drafting modes, and outline confirmation hard stop.
-- **`novel-audit`**: Continuity & plot-hole auditing, foreshadowing/subplot review, retroactive worldbook & chapter-summary generation for existing manuscripts, and custom-criteria prose review.
+- **Skills**: `novel-init`, `novel-chapter`, `novel-audit`
+- **Python Stdlib Tools (`scripts/`, zero third-party dependencies; manual Markdown workflow remains supported)**:
+  - `build_context.py`: L0–L3 context builder with alias recall, spoiler redaction, and budget tracking
+  - `validate_project.py`: Project structure, numbering, worldbook UTF-8 byte size, and index integrity validator
+  - `check_archive.py`: Atomic `state/chXXX.json` state manager, external-edit invalidation, and idempotent 5-archive verifier
+  - `manage_snapshot.py`: `history/chXXX/` snapshot save, diff, and safe restore (auto-backs up live draft before rollback)
+  - `track_foreshadowing.py`: `Fxxx`/`Sxxx` ID allocator and open-thread reminders (excludes closed/abandoned threads)
+  - `count_words.py`: Deterministic CJK/English mixed word counter with explicit methodology
 
 ## License
 
